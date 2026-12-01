@@ -1,6 +1,6 @@
 # Reise i romtiden
 
-**Interaktiv 3D-modell av romtiden: lyskjegle, verdenslinjer og tidsdilatasjon**
+**Se hvordan tid og rom henger sammen ved ulike hastigheter for et romskip.** Interaktiv 3D-modell av romtiden med lyskjegle, verdenslinjer og tidsdilatasjon.
 
 👉 **Åpne modellen: https://geirlislebousnno.github.io/romtid/**
 
@@ -10,7 +10,8 @@ Rommet er tegnet som et plan (x, y), og tiden peker oppover. Et lysglimt sendes 
 - **Klokkekuler** slippes for hvert 0,1 år på hvert objekts egen klokke, slik at tidsdilatasjonen blir synlig: romskipets linje ser lengst ut, men får færrest kuler.
 - **Lyskjeglen** vokser fram under animasjonen og viser alle steder lysglimtet har nådd.
 - **Utforskermodus:** flytt romskipets startpunkt og se når lysglimtet når fram til det.
-- Modellen kan roteres med musa, og hver del av figuren kan slås av og på.
+- Modellen kan roteres med musa, og de fleste delene av figuren kan slås av og på.
+- **Teorien bak:** en kort oppsummering av romtid, lyskjegler, tidsdilatasjon, lengdekontraksjon, romtidsintervallet og firerhastighet nederst på siden.
 
 Egnet for undervisning i fysikk på videregående skole og universitet, for eksempel om spesiell relativitetsteori, tidsdilatasjon, firerhastighet og romtidsdiagram (Minkowski-diagram).
 
