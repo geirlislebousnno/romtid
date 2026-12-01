@@ -63,19 +63,24 @@ input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(
 .ro div{background:var(--soft);border-radius:8px;padding:8px 12px;font-size:14px;color:var(--mut)}
 .ro b{display:block;font-weight:600;font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
 ul{padding-left:1.2em;max-width:66ch}li{margin:4px 0}
+.th details{border-top:1px solid var(--line);padding:4px 0}.th details:last-child{border-bottom:1px solid var(--line)}
+.th summary{cursor:pointer;font-weight:600;font-size:17px;padding:10px 0;min-height:44px;list-style-position:outside}
+.th p{max-width:66ch;margin:0 0 12px}.eq{font-size:18px;padding:8px 14px;background:var(--soft);border-radius:8px;display:inline-block;font-variant-numeric:tabular-nums}
+table{border-collapse:collapse;margin:0 0 12px;font-size:15px}th,td{text-align:left;padding:6px 14px 6px 0;border-bottom:1px solid var(--line)}th{font-weight:600}
 .note{font-size:14px;color:var(--faint);margin-top:28px;border-top:1px solid var(--line);padding-top:12px}
 </style>
 </head>
 <body>
 <main>
 <h1>Reise i romtiden (interaktiv)</h1>
-<p class="sub">Lyskjegle, verdenslinjer og tidsdilatasjon i spesiell relativitetsteori</p>
-<p class="lead">Rommet er tegnet som et plan (x, y), og tiden peker oppover. Et lysglimt sendes ut fra sentrum og brer seg som en voksende kjegle, mens du står i ro og et romskip skytes ut. Kulene langs linjene viser hvor mye tid som går på hver sin egen klokke.</p>
+<p class="sub">Se hvordan tid og rom henger sammen når et romskip reiser nær lysfarten</p>
+<p class="lead">Modellen er et romtidsdiagram: rommet er tegnet som et plan (x, y), og tiden går oppover. Den gjør spesiell relativitetsteori synlig: hvorfor ingenting kan gå fortere enn lyset, og hvorfor klokka går saktere for den som reiser enn for den som blir igjen.</p>
+<p class="lead"><b>Slik bruker du den:</b> still inn fart og retning, trykk <b>Fyr av</b>, og sammenlign klokkekulene langs de to verdenslinjene. Dra i figuren for å se den fra andre vinkler.</p>
 
 <div class="top">
 <div class="seg"><button id="m1" class="act">Felles avreise</button><button id="m2">Utforskermodus</button></div>
 <span id="hint" class="hint">Romskipet skytes ut fra sentrum samtidig med lysglimtet</span>
-<span class="ver">v16</span>
+<span class="ver">v17</span>
 </div>
 
 <svg id="sv" viewBox="0 0 680 400" role="img" aria-label="Roterbart romtidsdiagram med lyskjegle og verdenslinjer"></svg>
@@ -113,13 +118,56 @@ ul{padding-left:1.2em;max-width:66ch}li{margin:4px 0}
 
 <h2>Slik leser du figuren</h2>
 <ul>
-<li><b>Bunnen av eska</b> er rommet nå (t = 0). Esken går 1 år opp i tid og 1 lysår ut til hver side, så lys går alltid i 45°.</li>
-<li><b>Verdenslinjer</b> viser veien gjennom romtiden. Står du stille, går linjen rett opp. Romskipet heller mer jo raskere det går, men aldri mer enn lyset.</li>
-<li><b>Klokkekulene</b> slippes for hvert 0,1 år på hvert objekts egen klokke. Romskipets linje ser lengst ut, men har færrest kuler: det er tidsdilatasjon.</li>
-<li><b>Lyskjeglen</b> er alle stedene lysglimtet har rukket fram til. Alt du kan påvirke fra sentrum, ligger inne i den.</li>
-<li><b>Den røde pila</b> viser retningen romskipet vil få gjennom romtiden før det fyres av. Jo raskere, jo mer heller den, men aldri mer enn lysets 45°. Tallet ved spissen er farten. Den stiplete skyggetrekanten under pila viser tiden (loddrett) og strekningen i rommet (langs bunnen).</li>
+<li><b>Bunnen av esken</b> er rommet nå (t = 0). Esken går 1 år opp i tid og 1 lysår ut til hver side, slik at lys alltid går i 45°.</li>
+<li><b>Verdenslinjer</b> viser veien gjennom romtiden. Den grønne er deg, som står i ro, og går rett opp. Den røde er romskipet, som heller mer jo raskere det går, men aldri mer enn lyset.</li>
+<li><b>Klokkekulene</b> markerer 0,1 år på hvert objekts egen klokke. Når reisen er slutt, har det gått 1 år hjemme (11 kuler), men færre kuler, altså mindre tid, om bord i romskipet.</li>
+<li><b>Lyskjeglen</b> er alle stedene lysglimtet fra sentrum har nådd. Alt du kan påvirke fra sentrum, ligger inne i den.</li>
+<li><b>Den røde pila</b> viser retningen romskipet vil få gjennom romtiden før det fyres av. Den heller mer jo raskere romskipet går, men aldri mer enn lysets 45°. Skyggetrekanten under viser tiden (loddrett) og strekningen i rommet (langs bunnen).</li>
+<li><b>Akseprikkene</b> viser romskipets koordinater x, y og t underveis.</li>
 <li><b>Utforskermodus:</b> flytt romskipets startpunkt ved å dra den røde prikken. Lysstrålen sendes da mot romskipet, og den gule ringen viser hvor og når lysglimtet treffer det.</li>
 </ul>
+
+<h2>Teorien bak</h2>
+<p class="lead">Kort oppsummert. Klikk på et tema for å lese mer.</p>
+<div class="th">
+<details><summary>Romtid og verdenslinjer</summary>
+<p>I relativitetsteorien er tid en fjerde dimensjon sammen med de tre romdimensjonene. En <b>hendelse</b> er et punkt i romtiden, med koordinatene (x, y, z, t). Skal to personer møtes, må alle fire være like: å være på samme sted til ulik tid er like mye bom som å være på ulike steder samtidig.</p>
+<p>Alt som eksisterer, tegner en <b>verdenslinje</b> gjennom romtiden. Selv om du sitter helt stille, beveger du deg langs tidsaksen. Et møte er et punkt der to verdenslinjer krysser hverandre. Observatører kan være uenige om koordinatene til et møte, men alle er enige om <i>at</i> det skjedde.</p>
+<p>I modellen er én romdimensjon tatt bort, slik at rommet blir et plan og tiden kan tegnes oppover.</p>
+</details>
+<details><summary>Lysfarten og lyskjeglen</summary>
+<p>Lysfarten c ≈ 300 000 km/s er den samme for alle observatører, uansett hvordan de beveger seg. Når tid måles i år og avstand i lysår, går lys alltid i 45° i diagrammet.</p>
+<p>Lyset fra en hendelse danner en <b>lyskjegle</b>. Hendelser inne i kjeglen kan nås med fart under c og kan dermed påvirkes. Hendelser utenfor kan verken påvirke eller påvirkes, og observatører kan til og med være uenige om rekkefølgen på dem. Ingenting med masse kan komme ut av sin egen lyskjegle. Hvis det gikk an, kunne man sende signaler til sin egen fortid. Lysfartsgrensen beskytter altså at årsak alltid kommer før virkning.</p>
+</details>
+<details><summary>Tidsdilatasjon</summary>
+<p>En klokke som beveger seg med fart v, går saktere enn en klokke i ro, med faktoren</p>
+<p class="eq">γ = 1 / √(1 − v²/c²) &nbsp;&nbsp;og&nbsp;&nbsp; tid om bord = tid hjemme / γ</p>
+<div class="scroll"><table><thead><tr><th>Fart</th><th>γ</th><th>Tid om bord når det går 1 år hjemme</th></tr></thead><tbody>
+<tr><td>0,6 c</td><td>1,25</td><td>0,80 år</td></tr>
+<tr><td>0,8 c</td><td>1,67</td><td>0,60 år</td></tr>
+<tr><td>0,99 c</td><td>7,09</td><td>0,14 år</td></tr></tbody></table></div>
+<p>Den som reiser, merker ingenting: klokka om bord tikker normalt, og hun eldes normalt. Forskjellen viser seg først når klokkene sammenlignes. Effekten er målt mange ganger, for eksempel med myoner fra kosmisk stråling, som lever lenge nok til å nå bakken bare fordi tiden deres går saktere.</p>
+</details>
+<details><summary>Lengdekontraksjon: den andre siden av samme sak</summary>
+<p>Sett fra romskipet går klokka helt normalt. Der er det i stedet <b>avstandene</b> som krymper med den samme faktoren γ. Myonet ser atmosfæren trykt sammen og rekker gjennom den på sin korte levetid. Jorda forklarer det samme med tidsdilatasjon.</p>
+<p>Begge er enige om utfallet, men forklarer det ulikt. Tidsdilatasjon og lengdekontraksjon er to sider av samme romtidsgeometri.</p>
+</details>
+<details><summary>Hvorfor den skrå linjen har minst tid</summary>
+<p>I vanlig geometri regnes avstand med Pytagoras, der alle ledd har plusstegn. I romtiden er det i stedet <b>romtidsintervallet</b> som er likt for alle observatører:</p>
+<p class="eq">(cΔτ)² = (cΔt)² − (Δx)²</p>
+<p>Tid og rom har motsatt fortegn. Intervallet langs en verdenslinje er egentiden Δτ, altså tiden på klokka som følger linjen. Jo mer linjen heller, desto større blir Δx, og desto <i>mindre</i> egentid går det. Lyset har intervall null, og det går ingen tid «for lyset».</p>
+<p>Skjermen tegner med vanlig Pytagoras. Derfor <i>ser</i> romskipets skrå linje lengre ut enn den loddrette, selv om den i romtid er kortere. Kulene viser den riktige lengden. Den rette, loddrette linjen er den <b>lengste</b> veien mellom to hendelser i romtiden. Det er tvillingparadokset i ett bilde.</p>
+</details>
+<details><summary>Alle beveger seg gjennom romtiden med farten c</summary>
+<p>Bevegelse fordeles mellom rom og tid. Står du stille, går all «farten» med til å bevege deg gjennom tiden. Beveger du deg gjennom rommet, blir det mindre igjen til tiden, og klokka går saktere:</p>
+<p class="eq">(c · dτ/dt)² + v² = c²</p>
+<p>Ved 0,6c går klokka om bord 80 % så fort som hjemme (en 3-4-5-trekant). Lyset bruker hele farten på rommet og har ingenting igjen til tiden. Den formelle versjonen er <b>firerhastigheten</b>, som har lengde c for alt som har masse: √[(c · dt/dτ)² − (dx/dτ)²] = c.</p>
+</details>
+<details><summary>Hvor langt kan man reise i ett menneskeliv?</summary>
+<p>Med konstant akselerasjon på 1 g (det samme du kjenner på Jorda) og oppbremsing halve veien kommer man til sentrum av Melkeveien, 26 000 lysår unna, på omtrent 20 år målt om bord. På Jorda har det da gått rundt 26 000 år. Til Andromeda, 2,5 millioner lysår unna, tar det omtrent 29 år om bord.</p>
+<p>Ingen kommer forbi lyset, men tidsdilatasjonen gjør at reisetiden for den som reiser, kan bli svært kort. Det som hindrer oss, er energien: selv en ideell rakett ville trengt en startmasse hundrevis av millioner ganger større enn sluttmassen for turen til galaksesenteret.</p>
+</details>
+</div>
 <p class="note">Lysfarten c ≈ 300 000 km/s. γ = 1/√(1 − v²/c²). Tid om bord = tid hjemme / γ.</p>
 <p class="note">Laget av Geir Lislebo med hjelp fra Claude. Fri til bruk i undervisning under <a href="https://creativecommons.org/licenses/by/4.0/deed.no" style="color:inherit">CC BY 4.0</a>. Kildekode: <a href="https://github.com/geirlislebousnno/romtid" style="color:inherit">github.com/geirlislebousnno/romtid</a></p>
 </main>
