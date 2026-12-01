@@ -75,7 +75,7 @@ ul{padding-left:1.2em;max-width:66ch}li{margin:4px 0}
 <div class="top">
 <div class="seg"><button id="m1" class="act">Felles avreise</button><button id="m2">Utforskermodus</button></div>
 <span id="hint" class="hint">Romskipet skytes ut fra sentrum samtidig med lysglimtet</span>
-<span class="ver">v8</span>
+<span class="ver">v9</span>
 </div>
 
 <svg id="sv" viewBox="0 0 680 400" role="img" aria-label="Roterbart romtidsdiagram med lyskjegle og verdenslinjer"></svg>
@@ -95,6 +95,7 @@ ul{padding-left:1.2em;max-width:66ch}li{margin:4px 0}
 <div class="ctl">
 <button id="go" class="btn pri">Fyr av</button>
 <button id="rs" class="btn">Tilbakestill</button>
+<button id="rv" class="btn">Tilbakestill visning</button>
 <span style="color:var(--faint);font-size:14px">Dra i figuren for å rotere · Én kule = 0,1 år egentid</span>
 </div>
 <div class="ctl"><span class="lab">Fart</span><input type="range" id="vs" min="0" max="99" value="60" aria-label="Fart"><span id="vl" class="val">0,60 c</span></div>
@@ -204,6 +205,7 @@ document.getElementById('vs').addEventListener('input',e=>{v=e.target.value/100;
 document.getElementById('ps').addEventListener('input',e=>{ph=e.target.value*Math.PI/180;draw();});
 document.getElementById('go').addEventListener('click',fire);
 document.getElementById('rs').addEventListener('click',reset);
+document.getElementById('rv').addEventListener('click',()=>{a=A0;b=B0;draw();});
 document.getElementById('m1').addEventListener('click',()=>setMode('common'));
 document.getElementById('m2').addEventListener('click',()=>setMode('explore'));
 document.querySelectorAll('#tg input').forEach(i=>i.addEventListener('change',()=>{on[i.dataset.k]=i.checked?1:0;draw();}));
