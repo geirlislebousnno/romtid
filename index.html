@@ -75,7 +75,7 @@ ul{padding-left:1.2em;max-width:66ch}li{margin:4px 0}
 <div class="top">
 <div class="seg"><button id="m1" class="act">Felles avreise</button><button id="m2">Utforskermodus</button></div>
 <span id="hint" class="hint">Romskipet skytes ut fra sentrum samtidig med lysglimtet</span>
-<span class="ver">v13</span>
+<span class="ver">v14</span>
 </div>
 
 <svg id="sv" viewBox="0 0 680 400" role="img" aria-label="Roterbart romtidsdiagram med lyskjegle og verdenslinjer"></svg>
@@ -117,7 +117,7 @@ ul{padding-left:1.2em;max-width:66ch}li{margin:4px 0}
 <li><b>Verdenslinjer</b> viser veien gjennom romtiden. Står du stille, går linjen rett opp. Romskipet heller mer jo raskere det går, men aldri mer enn lyset.</li>
 <li><b>Klokkekulene</b> slippes for hvert 0,1 år på hvert objekts egen klokke. Romskipets linje ser lengst ut, men har færrest kuler: det er tidsdilatasjon.</li>
 <li><b>Lyskjeglen</b> er alle stedene lysglimtet har rukket fram til. Alt du kan påvirke fra sentrum, ligger inne i den.</li>
-<li><b>Den røde pila</b> viser retningen romskipet vil få gjennom romtiden før det fyres av. Jo raskere, jo mer heller den, men aldri mer enn lysets 45°. Tallet ved spissen er farten.</li>
+<li><b>Den røde pila</b> viser retningen romskipet vil få gjennom romtiden før det fyres av. Jo raskere, jo mer heller den, men aldri mer enn lysets 45°. Tallet ved spissen er farten. Den stiplete skyggetrekanten under pila viser tiden (loddrett) og strekningen i rommet (langs bunnen).</li>
 <li><b>Utforskermodus:</b> flytt romskipets startpunkt ved å dra den røde prikken. Lysstrålen sendes da mot romskipet, og den gule ringen viser hvor og når lysglimtet treffer det.</li>
 </ul>
 <p class="note">Lysfarten c ≈ 300 000 km/s. γ = 1/√(1 − v²/c²). Tid om bord = tid hjemme / γ.</p>
@@ -172,7 +172,7 @@ h+=L(S3,fl,gd)+L(fl,ex,gd)+L(fl,ey,gd)+L(S3,et,gd);
 h+=dot(ex,BK,5)+dot(ey,BK,5)+dot(et,BK,5);}
 if(on.rest)h+=dot(P(0,0,T),'#1D9E75',6);
 if(on.light&&T>0)h+=dot(P(lx*T,ly*T,T),'#EF9F27',6);
-if(on.ship&&T<=1e-6){const s0=fs(0),q0=P(...s0),dn=0.4/Math.sqrt(1+v*v),q1=P(s0[0]+dn*v*Math.cos(ph),s0[1]+dn*v*Math.sin(ph),dn);h+=Ar(q0,q1,'#D85A30');const dx=q1[0]-q0[0],dy=q1[1]-q0[1],l=Math.hypot(dx,dy)||1;h+=`<text x="${(q1[0]+dx/l*26).toFixed(1)}" y="${(q1[1]+dy/l*16).toFixed(1)}" style="fill:#D85A30;font-size:14px;font-weight:600;font-family:inherit" text-anchor="middle" dominant-baseline="central">${f(v)} c</text>`;}
+if(on.ship&&T<=1e-6){const s0=fs(0),q0=P(...s0),dn=0.55/Math.sqrt(1+v*v),q1=P(s0[0]+dn*v*Math.cos(ph),s0[1]+dn*v*Math.sin(ph),dn);const ft=P(s0[0]+dn*v*Math.cos(ph),s0[1]+dn*v*Math.sin(ph),0),sd='stroke:#D85A30;stroke-width:1.2;stroke-dasharray:4 3';h+=poly([q0,ft,q1],'fill:#D85A30;fill-opacity:.12;stroke:none')+L(q1,ft,sd)+L(q0,ft,sd);h+=Ar(q0,q1,'#D85A30');const dx=q1[0]-q0[0],dy=q1[1]-q0[1],l=Math.hypot(dx,dy)||1;h+=`<text x="${(q1[0]+dx/l*26).toFixed(1)}" y="${(q1[1]+dy/l*16).toFixed(1)}" style="fill:#D85A30;font-size:14px;font-weight:600;font-family:inherit" text-anchor="middle" dominant-baseline="central">${f(v)} c</text>`;}
 if(on.ship){if(mode==='explore'&&T<=1e-6)h+=`<circle cx="${S3[0].toFixed(1)}" cy="${S3[1].toFixed(1)}" r="13" style="fill:none;stroke:#D85A30;stroke-width:1;stroke-dasharray:3 3"/>`;h+=dot(S3,'#D85A30',8);}
 sv.innerHTML=h;
 document.getElementById('vl').textContent=f(v)+' c';
