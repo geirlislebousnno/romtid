@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reise i romtiden (interaktiv) – lyskjegle og tidsdilatasjon</title>
+<meta name="description" content="Interaktiv 3D-modell av romtiden: send et romskip av gårde nær lysfarten, se lyskjeglen vokse og sammenlign klokkene. Lyskjegle, verdenslinjer og tidsdilatasjon i spesiell relativitetsteori.">
+<meta name="author" content="Geir Lislebo">
+<link rel="canonical" href="https://geirlislebousnno.github.io/romtid/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://geirlislebousnno.github.io/romtid/">
+<meta property="og:title" content="Reise i romtiden – lyskjegle og tidsdilatasjon">
+<meta property="og:description" content="Interaktiv 3D-modell av romtiden med lyskjegle, verdenslinjer og tidsdilatasjon.">
+<meta property="og:locale" content="nb_NO">
+<meta name="color-scheme" content="light dark">
+<link rel="license" href="https://creativecommons.org/licenses/by/4.0/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 18 L4 5 L28 5 Z' fill='%23EF9F27' fill-opacity='.35' stroke='%23BA7517'/%3E%3Cline x1='16' y1='30' x2='16' y2='18' stroke='%231D9E75' stroke-width='2.5'/%3E%3Cline x1='16' y1='18' x2='21' y2='6' stroke='%23D85A30' stroke-width='2.5'/%3E%3Ccircle cx='16' cy='18' r='2' fill='%231b1b1a'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Reise i romtiden","description":"Interaktiv 3D-modell av lyskjegle, verdenslinjer og tidsdilatasjon i spesiell relativitetsteori.","inLanguage":"nb","author":{"@type":"Person","name":"Geir Lislebo"},"license":"https://creativecommons.org/licenses/by/4.0/","isAccessibleForFree":true,"learningResourceType":"Simulation","educationalLevel":["Videregående skole","Universitet"],"about":["Spesiell relativitetsteori","Tidsdilatasjon","Lyskjegle","Romtid"],"url":"https://geirlislebousnno.github.io/romtid/"}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rolig, presis, som en god lærebokfigur
+   IDEA: et romtidsdiagram fra fysikkboka som har blitt levende
+   PICTURE: den roterbare eska med lyskjeglen, stor og først
+   COLOUR: hvit/kullsvart grunn, rav for lys, grønn og rød for verdenslinjer
+   TYPE: Source Sans 3; LAYOUT: én kolonne, figur, kontroller, avlesning, forklaring */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#121212);--ink:light-dark(#1b1b1a,#ececea);--mut:light-dark(#5f5e5a,#a9a8a2);--faint:light-dark(#888780,#7a7973);
+--line:light-dark(#d9d7cf,#3a3a37);--line2:light-dark(#b4b2a9,#55554f);--soft:light-dark(#f3f2ee,#1d1d1c);--surf:light-dark(#ffffff,#121212)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+main{max-width:860px;margin:0 auto;padding:clamp(20px,4vw,48px) max(4vw,16px) 48px}
+h1{font-size:clamp(30px,5vw,42px);line-height:1.08;margin:0 0 8px;font-weight:600;text-wrap:balance}
+.sub{font-size:19px;color:var(--mut);margin:0 0 12px}
+h2{font-size:21px;font-weight:600;margin:36px 0 8px}
+.lead{color:var(--mut);margin:0 0 18px;max-width:64ch}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.seg{display:inline-flex;border:1px solid var(--line2);border-radius:8px;overflow:hidden}
+.seg button{border:0;border-radius:0;background:transparent;color:var(--mut);font:inherit;font-size:15px;padding:9px 14px;min-height:44px;cursor:pointer}
+.seg button.act{background:var(--soft);color:var(--ink);font-weight:600}
+.hint{color:var(--faint);font-size:14px;flex:1}
+.ver{font-size:13px;color:var(--faint);border:1px solid var(--line);border-radius:8px;padding:2px 8px}
+#sv{display:block;width:100%;height:auto;cursor:grab;touch-action:none;user-select:none}
+.tg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.tg label{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--mut);border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer;user-select:none}
+.tg label:has(input:checked){background:var(--soft);color:var(--ink);border-color:var(--line2)}
+.tg input{margin:0;accent-color:var(--ink)}
+.sw{width:14px;height:3px;display:inline-block}
+.ctl{display:flex;align-items:center;gap:12px;font-size:15px;color:var(--mut);flex-wrap:wrap;margin-top:10px}
+.btn{font:inherit;font-size:15px;min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line2);background:var(--surf);color:var(--ink);cursor:pointer}
+.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.btn:focus-visible,.seg button:focus-visible,input:focus-visible{outline:2px solid #EF9F27;outline-offset:2px}
+.lab{min-width:70px}.val{min-width:64px;color:var(--ink);font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;min-width:140px;height:4px;border-radius:2px;background:var(--ink);cursor:pointer;margin:20px 0}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;background:var(--ink);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--ink)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--ink);border:3px solid var(--bg)}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:var(--ink)}
+.ro{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr));gap:8px;margin-top:14px}
+.ro div{background:var(--soft);border-radius:8px;padding:8px 12px;font-size:14px;color:var(--mut)}
+.ro b{display:block;font-weight:600;font-size:18px;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+ul{padding-left:1.2em;max-width:66ch}li{margin:4px 0}
+.note{font-size:14px;color:var(--faint);margin-top:28px;border-top:1px solid var(--line);padding-top:12px}
+</style>
+</head>
+<body>
+<main>
+<h1>Reise i romtiden (interaktiv)</h1>
+<p class="sub">Lyskjegle, verdenslinjer og tidsdilatasjon i spesiell relativitetsteori</p>
+<p class="lead">Rommet er tegnet som et plan (x, y), og tiden peker oppover. Et lysglimt sendes ut fra sentrum og brer seg som en voksende kjegle, mens du står i ro og et romskip skytes ut. Kulene langs linjene viser hvor mye tid som går på hver sin egen klokke.</p>
+
+<div class="top">
+<div class="seg"><button id="m1" class="act">Felles avreise</button><button id="m2">Utforskermodus</button></div>
+<span id="hint" class="hint">Romskipet skytes ut fra sentrum samtidig med lysglimtet</span>
+<span class="ver">v8</span>
+</div>
+
+<svg id="sv" viewBox="0 0 680 400" role="img" aria-label="Roterbart romtidsdiagram med lyskjegle og verdenslinjer"></svg>
+
+<div class="tg" id="tg">
+<label><input type="checkbox" data-k="cube" checked>Eske</label>
+<label><input type="checkbox" data-k="axes" checked>Akser</label>
+<label><input type="checkbox" data-k="cone" checked><i class="sw" style="background:#BA7517;opacity:.6"></i>Lyskjegle</label>
+<label><input type="checkbox" data-k="plane" checked><i class="sw" style="background:#888780;height:8px;opacity:.4"></i>Nå-plan</label>
+<label><input type="checkbox" data-k="rest" checked><i class="sw" style="background:#1D9E75"></i>Du, i ro</label>
+<label><input type="checkbox" data-k="ship" checked><i class="sw" style="background:#D85A30"></i>Romskip</label>
+<label><input type="checkbox" data-k="light" checked><i class="sw" style="background:#EF9F27"></i>Lysstråle</label>
+<label><input type="checkbox" data-k="proj" checked>Akseprikker</label>
+<label><input type="checkbox" data-k="ticks" checked>Klokkekuler</label>
+</div>
+
+<div class="ctl">
+<button id="go" class="btn pri">Fyr av</button>
+<button id="rs" class="btn">Tilbakestill</button>
+<span style="color:var(--faint);font-size:14px">Dra i figuren for å rotere · Én kule = 0,1 år egentid</span>
+</div>
+<div class="ctl"><span class="lab">Fart</span><input type="range" id="vs" min="0" max="99" value="60" aria-label="Fart"><span id="vl" class="val">0,60 c</span></div>
+<div class="ctl"><span class="lab">Retning</span><input type="range" id="ps" min="0" max="360" value="30" aria-label="Retning"><span id="pl" class="val">30°</span></div>
+
+<div class="ro">
+<div>Tid hjemme<b id="r1">0,00 år</b></div>
+<div>Tid om bord<b id="r2">0,00 år</b></div>
+<div>x<b id="r3">0,00</b></div>
+<div>y<b id="r4">0,00</b></div>
+<div>γ<b id="r5">1,25</b></div>
+<div>Kuler (ro / skip)<b id="r6">1 / 1</b></div>
+<div id="hitbox" style="display:none">Lyset når skipet<b id="r7">–</b></div>
+</div>
+
+<h2>Slik leser du figuren</h2>
+<ul>
+<li><b>Bunnen av eska</b> er rommet nå (t = 0). Esken går 1 år opp i tid og 1 lysår ut til hver side, så lys går alltid i 45°.</li>
+<li><b>Verdenslinjer</b> viser veien gjennom romtiden. Står du stille, går linjen rett opp. Romskipet heller mer jo raskere det går, men aldri mer enn lyset.</li>
+<li><b>Klokkekulene</b> slippes for hvert 0,1 år på hvert objekts egen klokke. Romskipets linje ser lengst ut, men har færrest kuler: det er tidsdilatasjon.</li>
+<li><b>Lyskjeglen</b> er alle stedene lysglimtet har rukket fram til. Alt du kan påvirke fra sentrum, ligger inne i den.</li>
+<li><b>Utforskermodus:</b> flytt romskipets startpunkt ved å dra den røde prikken. Den gule ringen viser når lysglimtet når fram til romskipet.</li>
+</ul>
+<p class="note">Lysfarten c ≈ 300 000 km/s. γ = 1/√(1 − v²/c²). Tid om bord = tid hjemme / γ.</p>
+<p class="note">Laget av Geir Lislebo med hjelp fra Claude. Fri til bruk i undervisning under <a href="https://creativecommons.org/licenses/by/4.0/deed.no" style="color:inherit">CC BY 4.0</a>. Kildekode: <a href="https://github.com/geirlislebousnno/romtid" style="color:inherit">github.com/geirlislebousnno/romtid</a></p>
+</main>
+<script>
+{
+const sv=document.getElementById('sv');
+const A0=-0.65,B0=0.42,X0=-0.6,Y0=-0.4;
+let a=A0,b=B0,v=0.6,ph=30*Math.PI/180,T=0,anim=null,mode='common',x0=X0,y0=Y0;
+const on={cube:1,axes:1,cone:1,plane:1,rest:1,ship:1,light:1,proj:1,ticks:1};
+const S=140,CX=330,CY=205,DT=0.1,BK='var(--ink)';
+const f=(n,d=2)=>n.toFixed(d).replace('.',',').replace('-0,00','0,00');
+const gam=()=>1/Math.sqrt(1-v*v);
+function P(x,y,t){const X1=x*Math.cos(a)+y*Math.sin(a);const Z1=-x*Math.sin(a)+y*Math.cos(a);const Y2=(t-0.5)*Math.cos(b)+Z1*Math.sin(b);return [CX+S*X1,CY-S*Y2];}
+function unP(sx,sy,t){const X1=(sx-CX)/S,Y2=(CY-sy)/S;const sb=Math.sin(b);if(Math.abs(sb)<0.12)return null;const Z1=(Y2-(t-0.5)*Math.cos(b))/sb;return [X1*Math.cos(a)-Z1*Math.sin(a),X1*Math.sin(a)+Z1*Math.cos(a)];}
+function L(p,q,st){return `<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" style="${st}"/>`;}
+function Ar(p,q,col){const dx=q[0]-p[0],dy=q[1]-p[1],l=Math.hypot(dx,dy)||1,ux=dx/l,uy=dy/l,h=9,w=4.5;const b1=[q[0]-ux*h-uy*w,q[1]-uy*h+ux*w],b2=[q[0]-ux*h+uy*w,q[1]-uy*h-ux*w];return L(p,q,`stroke:${col};stroke-width:1.5`)+`<polygon points="${q[0]},${q[1]} ${b1[0]},${b1[1]} ${b2[0]},${b2[1]}" style="fill:${col}"/>`;}
+function Tx(p,s,dx,dy){return `<text x="${(p[0]+dx).toFixed(1)}" y="${(p[1]+dy).toFixed(1)}" style="fill:var(--ink);font-size:15px;font-weight:600;font-family:inherit" text-anchor="middle" dominant-baseline="central">${s}</text>`;}
+function ring(t,r,n){const o=[];for(let i=0;i<n;i++){const th=2*Math.PI*i/n;o.push(P(r*Math.cos(th),r*Math.sin(th),t));}return o;}
+function poly(pts,st){return `<polygon points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}" style="${st}"/>`;}
+function dot(p,col,r){return `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${r}" style="fill:${col};stroke:var(--bg);stroke-width:1.5"/>`;}
+function fs(t){const cx=Math.cos(ph),cy=Math.sin(ph);if(mode==='common')return [v*cx*t,v*cy*t,t];return [x0+v*cx*t,y0+v*cy*t,t];}
+function balls(step,fn,col){let h='';for(let k=0;;k++){const t=k*step;if(t>T+1e-6)break;const p=P(...fn(t));h+=`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.4" style="fill:${col}"/>`;}return h;}
+function hitTime(){const ux=v*Math.cos(ph),uy=v*Math.sin(ph),pu=x0*ux+y0*uy,p2=x0*x0+y0*y0,k=1-v*v;return (pu+Math.sqrt(pu*pu+k*p2))/k;}
+function draw(){
+let h='';
+if(on.cube){const C=[];for(const x of[-1,1])for(const y of[-1,1])for(const t of[0,1])C.push([x,y,t]);
+const ed='stroke:var(--mut);stroke-width:0.6;opacity:.55';
+for(let i=0;i<8;i++)for(let j=i+1;j<8;j++){let d=0;for(let k=0;k<3;k++)if(C[i][k]!==C[j][k])d++;if(d===1)h+=L(P(...C[i]),P(...C[j]),ed);}}
+if(on.plane)h+=poly([P(-1,-1,0),P(1,-1,0),P(1,1,0),P(-1,1,0)],'fill:#888780;fill-opacity:.18;stroke:var(--mut);stroke-width:.5');
+const O=P(0,0,0);
+if(on.axes){h+=Ar(P(-1,-1,0),P(1.35,-1,0),BK);h+=Tx(P(1.35,-1,0),'x',12,10);
+h+=Ar(P(-1,-1,0),P(-1,1.35,0),BK);h+=Tx(P(-1,1.35,0),'y',10,-10);
+h+=Ar(P(-1,-1,0),P(-1,-1,1.3),BK);h+=Tx(P(-1,-1,1.3),'t (tid)',0,-14);}
+if(on.cone&&T>0){const rg=ring(T,T,64);
+h+=poly(rg,'fill:#EF9F27;fill-opacity:.14;stroke:#EF9F27;stroke-width:1.8');
+for(let i=0;i<64;i+=8)h+=L(O,rg[i],'stroke:#BA7517;stroke-width:.7;opacity:.6');}
+const cx=Math.cos(ph),cy=Math.sin(ph),g=gam();
+const fr=t=>[0,0,t];
+if(on.rest&&T>0)h+=L(P(0,0,0),P(0,0,T),'stroke:#1D9E75;stroke-width:3;stroke-linecap:round;opacity:.85');
+if(on.ship&&T>0)h+=L(P(...fs(0)),P(...fs(T)),'stroke:#D85A30;stroke-width:3;stroke-linecap:round;opacity:.85');
+if(on.light&&T>0)h+=L(O,P(cx*T,cy*T,T),'stroke:#EF9F27;stroke-width:3;stroke-linecap:round;opacity:.9');
+if(on.ticks){if(on.rest)h+=balls(DT,fr,'#085041');if(on.ship)h+=balls(DT*g,fs,'#712B13');}
+h+=`<circle cx="${O[0]}" cy="${O[1]}" r="4" style="fill:var(--ink)"/>`;
+const sp=fs(T),S3=P(...sp);
+let th=null;if(mode==='explore'){th=hitTime();if(on.ship&&th<=T&&th<=1){const hp=P(...fs(th));h+=`<circle cx="${hp[0].toFixed(1)}" cy="${hp[1].toFixed(1)}" r="9" style="fill:none;stroke:#EF9F27;stroke-width:2.2"/>`;}}
+if(on.ship&&on.proj){const gd='stroke:var(--mut);stroke-width:.8;stroke-dasharray:3 3;opacity:.7';
+const ex=P(sp[0],-1,0),ey=P(-1,sp[1],0),et=P(-1,-1,T),fl=P(sp[0],sp[1],0);
+h+=L(S3,fl,gd)+L(fl,ex,gd)+L(fl,ey,gd)+L(S3,et,gd);
+h+=dot(ex,BK,5)+dot(ey,BK,5)+dot(et,BK,5);}
+if(on.rest)h+=dot(P(0,0,T),'#1D9E75',6);
+if(on.light&&T>0)h+=dot(P(cx*T,cy*T,T),'#EF9F27',6);
+if(on.ship){if(mode==='explore'&&T<=1e-6)h+=`<circle cx="${S3[0].toFixed(1)}" cy="${S3[1].toFixed(1)}" r="13" style="fill:none;stroke:#D85A30;stroke-width:1;stroke-dasharray:3 3"/>`;h+=dot(S3,'#D85A30',8);}
+sv.innerHTML=h;
+document.getElementById('vl').textContent=f(v)+' c';
+document.getElementById('pl').textContent=Math.round(ph*180/Math.PI)+'°';
+document.getElementById('r1').textContent=f(T)+' år';
+document.getElementById('r2').textContent=f(T/g)+' år';
+document.getElementById('r3').textContent=f(sp[0])+' lysår';
+document.getElementById('r4').textContent=f(sp[1])+' lysår';
+document.getElementById('r5').textContent=f(g);
+document.getElementById('r6').textContent=(Math.floor(T/DT+1e-6)+1)+' / '+(Math.floor(T/(DT*g)+1e-6)+1);
+const hb=document.getElementById('hitbox');hb.style.display=mode==='explore'?'':'none';
+if(mode==='explore')document.getElementById('r7').textContent=th>1?'Etter 1 år':(th<=T?'t = '+f(th)+' år':'Ikke ennå');
+}
+function stop(){if(anim){cancelAnimationFrame(anim);anim=null;}}
+function fire(){stop();const t0=performance.now(),D=6000;T=0;
+const step=now=>{const k=Math.min(1,(now-t0)/D);T=k;draw();if(k<1)anim=requestAnimationFrame(step);else anim=null;};anim=requestAnimationFrame(step);}
+function reset(){stop();T=0;a=A0;b=B0;x0=X0;y0=Y0;draw();}
+function setMode(m){mode=m;stop();T=0;document.getElementById('m1').classList.toggle('act',m==='common');document.getElementById('m2').classList.toggle('act',m==='explore');
+document.getElementById('hint').textContent=m==='common'?'Romskipet skytes ut fra sentrum samtidig med lysglimtet':'Dra den røde prikken for å flytte startpunktet. Når når lysglimtet frem?';draw();}
+function svgPt(e){const r=sv.getBoundingClientRect();return [(e.clientX-r.left)*680/r.width,(e.clientY-r.top)*400/r.height];}
+function nearShip(p){const s=P(...fs(T));return mode==='explore'&&on.ship&&Math.hypot(p[0]-s[0],p[1]-s[1])<18;}
+let drag=null,dm=null;
+sv.addEventListener('pointerdown',e=>{const p=svgPt(e);sv.setPointerCapture(e.pointerId);
+if(nearShip(p)){dm='ship';stop();T=0;draw();sv.style.cursor='move';}
+else{dm='rot';drag=[e.clientX,e.clientY];sv.style.cursor='grabbing';}});
+sv.addEventListener('pointermove',e=>{const p=svgPt(e);
+if(dm==='ship'){const q=unP(p[0],p[1],0);if(q){x0=Math.max(-1,Math.min(1,q[0]));y0=Math.max(-1,Math.min(1,q[1]));draw();}return;}
+if(dm==='rot'){a+=(e.clientX-drag[0])*0.01;b=Math.max(-1.3,Math.min(1.3,b+(e.clientY-drag[1])*0.01));drag=[e.clientX,e.clientY];draw();return;}
+sv.style.cursor=nearShip(p)?'move':'grab';});
+const up=()=>{dm=null;drag=null;sv.style.cursor='grab';};
+sv.addEventListener('pointerup',up);sv.addEventListener('pointercancel',up);
+document.getElementById('vs').addEventListener('input',e=>{v=e.target.value/100;draw();});
+document.getElementById('ps').addEventListener('input',e=>{ph=e.target.value*Math.PI/180;draw();});
+document.getElementById('go').addEventListener('click',fire);
+document.getElementById('rs').addEventListener('click',reset);
+document.getElementById('m1').addEventListener('click',()=>setMode('common'));
+document.getElementById('m2').addEventListener('click',()=>setMode('explore'));
+document.querySelectorAll('#tg input').forEach(i=>i.addEventListener('change',()=>{on[i.dataset.k]=i.checked?1:0;draw();}));
+draw();
+}
+</script>
+</body>
+</html>
