@@ -75,7 +75,7 @@ ul{padding-left:1.2em;max-width:66ch}li{margin:4px 0}
 <div class="top">
 <div class="seg"><button id="m1" class="act">Felles avreise</button><button id="m2">Utforskermodus</button></div>
 <span id="hint" class="hint">Romskipet skytes ut fra sentrum samtidig med lysglimtet</span>
-<span class="ver">v10</span>
+<span class="ver">v11</span>
 </div>
 
 <svg id="sv" viewBox="0 0 680 400" role="img" aria-label="Roterbart romtidsdiagram med lyskjegle og verdenslinjer"></svg>
@@ -117,7 +117,7 @@ ul{padding-left:1.2em;max-width:66ch}li{margin:4px 0}
 <li><b>Verdenslinjer</b> viser veien gjennom romtiden. Står du stille, går linjen rett opp. Romskipet heller mer jo raskere det går, men aldri mer enn lyset.</li>
 <li><b>Klokkekulene</b> slippes for hvert 0,1 år på hvert objekts egen klokke. Romskipets linje ser lengst ut, men har færrest kuler: det er tidsdilatasjon.</li>
 <li><b>Lyskjeglen</b> er alle stedene lysglimtet har rukket fram til. Alt du kan påvirke fra sentrum, ligger inne i den.</li>
-<li><b>Utforskermodus:</b> flytt romskipets startpunkt ved å dra den røde prikken. Den gule ringen viser når lysglimtet når fram til romskipet.</li>
+<li><b>Utforskermodus:</b> flytt romskipets startpunkt ved å dra den røde prikken. Lysstrålen sendes da mot romskipet, og den gule ringen viser hvor og når lysglimtet treffer det.</li>
 </ul>
 <p class="note">Lysfarten c ≈ 300 000 km/s. γ = 1/√(1 − v²/c²). Tid om bord = tid hjemme / γ.</p>
 <p class="note">Laget av Geir Lislebo med hjelp fra Claude. Fri til bruk i undervisning under <a href="https://creativecommons.org/licenses/by/4.0/deed.no" style="color:inherit">CC BY 4.0</a>. Kildekode: <a href="https://github.com/geirlislebousnno/romtid" style="color:inherit">github.com/geirlislebousnno/romtid</a></p>
@@ -155,11 +155,12 @@ h+=Ar(P(-1,-1,0),P(-1,-1,1.3),BK);h+=Tx(P(-1,-1,1.3),'t (tid)',0,-14);}
 if(on.cone&&T>0){const rg=ring(T,T,64);
 h+=poly(rg,'fill:#EF9F27;fill-opacity:.14;stroke:#EF9F27;stroke-width:1.8');
 for(let i=0;i<64;i+=8)h+=L(O,rg[i],'stroke:#BA7517;stroke-width:.7;opacity:.6');}
-const cx=Math.cos(ph),cy=Math.sin(ph),g=gam();
+const g=gam();let lx=Math.cos(ph),ly=Math.sin(ph);
+if(mode==='explore'){const q=fs(hitTime()),r=Math.hypot(q[0],q[1]);if(r>1e-6){lx=q[0]/r;ly=q[1]/r;}}
 const fr=t=>[0,0,t];
 if(on.rest&&T>0)h+=L(P(0,0,0),P(0,0,T),'stroke:#1D9E75;stroke-width:3;stroke-linecap:round;opacity:.85');
 if(on.ship&&T>0)h+=L(P(...fs(0)),P(...fs(T)),'stroke:#D85A30;stroke-width:3;stroke-linecap:round;opacity:.85');
-if(on.light&&T>0)h+=L(O,P(cx*T,cy*T,T),'stroke:#EF9F27;stroke-width:3;stroke-linecap:round;opacity:.9');
+if(on.light&&T>0)h+=L(O,P(lx*T,ly*T,T),'stroke:#EF9F27;stroke-width:3;stroke-linecap:round;opacity:.9');
 if(on.ticks){if(on.rest)h+=balls(DT,fr,'#085041');if(on.ship)h+=balls(DT*g,fs,'#712B13');}
 h+=`<circle cx="${O[0]}" cy="${O[1]}" r="4" style="fill:var(--ink)"/>`;
 const sp=fs(T),S3=P(...sp);
@@ -169,7 +170,7 @@ const ex=P(sp[0],-1,0),ey=P(-1,sp[1],0),et=P(-1,-1,T),fl=P(sp[0],sp[1],0);
 h+=L(S3,fl,gd)+L(fl,ex,gd)+L(fl,ey,gd)+L(S3,et,gd);
 h+=dot(ex,BK,5)+dot(ey,BK,5)+dot(et,BK,5);}
 if(on.rest)h+=dot(P(0,0,T),'#1D9E75',6);
-if(on.light&&T>0)h+=dot(P(cx*T,cy*T,T),'#EF9F27',6);
+if(on.light&&T>0)h+=dot(P(lx*T,ly*T,T),'#EF9F27',6);
 if(on.ship){if(mode==='explore'&&T<=1e-6)h+=`<circle cx="${S3[0].toFixed(1)}" cy="${S3[1].toFixed(1)}" r="13" style="fill:none;stroke:#D85A30;stroke-width:1;stroke-dasharray:3 3"/>`;h+=dot(S3,'#D85A30',8);}
 sv.innerHTML=h;
 document.getElementById('vl').textContent=f(v)+' c';
@@ -188,7 +189,7 @@ function fire(){stop();const t0=performance.now(),D=6000;T=0;
 const step=now=>{const k=Math.min(1,(now-t0)/D);T=k;draw();if(k<1)anim=requestAnimationFrame(step);else anim=null;};anim=requestAnimationFrame(step);}
 function reset(){stop();T=0;a=A0;b=B0;x0=X0;y0=Y0;draw();}
 function setMode(m){mode=m;stop();T=0;document.getElementById('m1').classList.toggle('act',m==='common');document.getElementById('m2').classList.toggle('act',m==='explore');
-document.getElementById('hint').textContent=m==='common'?'Romskipet skytes ut fra sentrum samtidig med lysglimtet':'Dra den røde prikken for å flytte startpunktet. Når når lysglimtet frem?';draw();}
+document.getElementById('hint').textContent=m==='common'?'Romskipet skytes ut fra sentrum samtidig med lysglimtet':'Dra den røde prikken for å flytte startpunktet. Når treffer lysglimtet romskipet?';draw();}
 function svgPt(e){const r=sv.getBoundingClientRect();return [(e.clientX-r.left)*680/r.width,(e.clientY-r.top)*400/r.height];}
 function nearShip(p){const s=P(...fs(T));return mode==='explore'&&on.ship&&Math.hypot(p[0]-s[0],p[1]-s[1])<18;}
 let drag=null,dm=null;
